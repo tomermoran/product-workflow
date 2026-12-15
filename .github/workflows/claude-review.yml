@@ -1,0 +1,46 @@
+name: Claude review
+
+# Reusable workflow: Claude reviews a pull request with the flow plugin's
+# /flow:review skill, against the project's REVIEW.md and CLAUDE.md, and posts
+# its findings as comments. It never approves, requests changes or merges.
+#
+# Needs a CLAUDE_CODE_OAUTH_TOKEN secret in the calling repository (run
+# `claude setup-token` and save the token as a repository secret), or an
+# ANTHROPIC_API_KEY secret instead.
+on:
+  workflow_call:
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: false
+      ANTHROPIC_API_KEY:
+        required: false
+
+jobs:
+  review:
+    # Drafts are work in progress. Pull requests from forks can't read
+    # secrets, so the review can't run on them.
+    if: ${{ github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: "https://github.com/tomermoran/product-workflow.git"
+          plugins: "flow@product-workflow"
+          prompt: "/flow:review ${{ github.repository }}/pull/${{ github.event.pull_request.number }} --comment"
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue view:*)"

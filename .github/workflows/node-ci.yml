@@ -1,0 +1,56 @@
+name: Node CI
+
+# Reusable CI for Node projects that follow the flow process. A project calls
+# it from a short workflow (see plugins/flow/templates/project/.github/workflows/ci.yml)
+# and passes its own check commands, one per line. Each line runs as its own
+# step in the log, and the first failure stops the job.
+on:
+  workflow_call:
+    inputs:
+      checks:
+        description: "Commands to run after npm ci, one per line."
+        required: true
+        type: string
+      node-version:
+        description: "Node.js version."
+        required: false
+        type: string
+        default: "22"
+      playwright:
+        description: "Install Playwright's Chromium before the checks, for browser tests."
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright Chromium
+        if: ${{ inputs.playwright }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Checks
+        env:
+          CHECKS: ${{ inputs.checks }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r command || [ -n "$command" ]; do
+            [ -z "${command// }" ] && continue
+            echo "::group::$command"
+            bash -euo pipefail -c "$command"
+            echo "::endgroup::"
+          done <<< "$CHECKS"
