@@ -1,0 +1,14 @@
+{
+  "name": "product-workflow",
+  "description": "A product development process for AI-agent-built projects: releases, real-screen design review, just-in-time tasks and enforced quality gates.",
+  "owner": {
+    "name": "tomermoran"
+  },
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "Roadmap, releases, feature specs, design review on real screens, stories, waves of pull requests and release reviews, with hooks that check every change."
+    }
+  ]
+}
