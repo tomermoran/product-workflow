@@ -1,0 +1,27 @@
+name: CI
+
+# Runs the project's checks on every pull request and every push to main,
+# through the shared workflow in tomermoran/product-workflow. Change the
+# commands under `checks` to this project's own.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: tomermoran/product-workflow/.github/workflows/node-ci.yml@main
+    with:
+      playwright: false
+      checks: |
+        npm run lint
+        npx tsc --noEmit
+        npm test
+        npm run build

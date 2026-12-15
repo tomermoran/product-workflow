@@ -1,0 +1,21 @@
+{
+  "baseBranch": "main",
+  "checks": {
+    "filePattern": "\\.(ts|tsx|js|jsx|mjs)$",
+    "lintFile": "npx eslint --no-warn-ignored {file}",
+    "beforeFinish": [
+      "npx tsc --noEmit",
+      "npm test"
+    ]
+  },
+  "design": {
+    "prototypes": "storybook",
+    "viewports": ["mobile", "desktop"],
+    "themes": ["light"],
+    "figma": {
+      "enabled": false,
+      "fileUrl": ""
+    }
+  },
+  "evals": []
+}
