@@ -11,8 +11,8 @@
 
 | Feature | What the user can do when it ships | Spec |
 | --- | --- | --- |
-| <Name> | <One sentence> | `docs/features/<slug>.md` |
-| <Name> | <One sentence> | `docs/features/<slug>.md` |
+| <Name> | <One sentence> | `specs/NNN-<slug>/` |
+| <Name> | <One sentence> | `specs/NNN-<slug>/` |
 
 **Out of this release:** <what's deliberately left for later>.
 

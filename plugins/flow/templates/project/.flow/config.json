@@ -2,8 +2,8 @@
   "baseBranch": "main",
   "checks": {
     "filePattern": "\\.(ts|tsx|js|jsx|mjs)$",
-    "lintFile": "npx eslint --no-warn-ignored {file}",
     "beforeFinish": [
+      "npm run lint",
       "npx tsc --noEmit",
       "npm test"
     ]

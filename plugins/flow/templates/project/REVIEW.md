@@ -24,7 +24,7 @@ Mark a finding **Important** only when the change:
 
 - Anything CI already enforces: lint, type errors, formatting, failing tests,
   evals, the build.
-- Planning documents under `docs/`, unless the pull request is about them.
+- Planning documents under `docs/` and `specs/`, unless the pull request is about them.
 
 ## Evidence
 
