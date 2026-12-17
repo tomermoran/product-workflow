@@ -1,42 +1,40 @@
 ---
-description: Build a feature whose stories are approved - plan its tasks against the current code, then build them wave by wave as pull requests that pass every check and a code review. Never merges; the person merges each pull request.
+description: Build the next wave of a feature whose stories are approved - work through its tasks in tasks.md, prove them with tests, review with /code-review, and open a pull request for the person to merge. Runs unattended in a cloud session; never merges.
 disable-model-invocation: true
 argument-hint: "<feature issue number> [wave number]"
 ---
 
-# Build a feature in waves
+# Build a wave
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md`, `.flow/config.json`, the project's `CLAUDE.md` and `AGENTS.md` first.
+Read `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md`, `.flow/config.json`, the project's `CLAUDE.md`, and the feature folder `specs/NNN-<feature-slug>/`: `spec.md`, `design.md`, `plan.md` and `tasks.md`.
 
-Arguments: $ARGUMENTS. The first is the feature issue. The second, if given, is the wave to build; otherwise build the next unbuilt wave.
+Arguments: $ARGUMENTS. The first is the feature issue; the second, if given, is the wave. Otherwise build the first wave in `tasks.md` with unticked tasks.
 
-The feature must be labelled `stage:ready` or `stage:building`, with its stories as sub-issues. If it isn't, stop and tell the person which `/flow:feature` step is missing.
+If the feature isn't labelled `stage:ready` or `stage:building`, or `tasks.md` has no waves, stop and tell the person which `/flow:feature` step is missing.
 
-## Step 1: Plan the tasks (first wave only)
+## Before you start
 
-If the stories have no task sub-issues yet:
+- Recommended model: `opusplan` (Opus plans, Sonnet writes the code). If the session runs on something else, mention it once and carry on.
+- The wave is done when every task in it is ticked in `tasks.md` with a test proving its "done when", every command in `checks.beforeFinish` passes, `/code-review` has no Important findings left, and CI is green. Keep going until then; the Stop hook won't let you finish while the checks fail. (For unattended runs, the person can also set this as a `/goal` when starting the session.)
+- Move the feature's label to `stage:building`.
 
-1. Use the tech-lead agent to plan tasks and waves against the current code.
-2. **Gate.** Show the person the waves: what each delivers in product terms, the tasks in it, and the risks. Ask them to approve or change the plan.
-3. After approval, create one issue per task, labelled `task` plus its discipline, in the release's milestone, as a sub-issue of its story, with "Done when" and "Depends on" in the body and the wave number in the title, such as "[Wave 1] Add the photos table". Move the feature's label to `stage:building`.
+## Build
 
-## Step 2: Build one wave
+1. Branch `wave/NNN-<feature-slug>-<n>` from the latest base branch.
+2. Plan the wave in plan mode first, against the code as it is now. Then build each task, starting from the approved screens where a task has UI. Write the tests that prove each "done when", including edge cases. Tick the task in `tasks.md` in the same commit. One concern per commit.
+3. Where a task has UI, run the app or the stories and compare what you built against the approved screens in `design.md`. `/verify` does this for a running app.
+4. Run every command in `checks.beforeFinish` plus the full test suite and build, and fix what fails. The Stop hook also runs the checks, and won't let you finish on red.
 
-1. Branch `wave/<feature-slug>-<n>` from the latest base branch (`baseBranch` in `.flow/config.json`).
-2. Build every task in the wave. Start from the approved screens where a task has UI. Write the tests that prove each task's "Done when", including the edge cases. Commit one concern per commit.
-3. Run every command in `checks.beforeFinish`, plus the project's full test suite and build, and fix anything that fails. The before-finish hook also runs these checks.
-4. Push and open a pull request: title "Wave <n>: <what it delivers>", a body listing each task with `Closes #<task>`, how each "Done when" was checked, and anything the person should try on the preview.
-5. Use the code-reviewer agent on the pull request. Fix every Important finding, push, and review again until none remain. Note in the pull request body any Nit you chose not to fix, and why.
-6. Wait for CI. If it fails, fix it and push.
+## Review
 
-## Step 3: Hand over
+1. Push and open a pull request "Wave <n>: <what it delivers>": what it delivers in product terms, the stories it advances (`Closes #<story>` only for a story whose last task is in this wave), how each task's "done when" was checked, and what the person should try on the preview.
+2. Run `/code-review` on the pull request. Fix every Important finding, push, and review again until none remain. Note in the pull request any finding you chose not to fix, and why.
+3. Wait for CI. Fix and push if it fails.
 
-Tell the person:
+## Hand over
 
-- What the wave delivers, in product terms, and the link to the pull request and its preview.
-- What to check before merging, if anything needs their eye.
-- That merging is their call, and what the next wave is.
+Tell the person what the wave delivers, the pull request and preview links, anything to check before merging, and that merging is their call. Name the next wave.
 
-Never merge, approve or enable auto-merge on the pull request yourself.
+Never merge, approve or enable auto-merge yourself.
 
-When the last wave's pull request is merged and every story is closed, the feature closes itself through the parent-closing workflow. Tell the person the feature is done, and whether the release has other features left or is ready for `/flow:ship`.
+When the last wave is merged, every story is closed and the feature closes itself through the parent-closing workflow. Then say whether the release has features left or is ready for `/flow:ship`.

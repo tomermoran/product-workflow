@@ -1,24 +1,29 @@
 # Flow conventions
 
-Every `flow` skill follows these rules. Read this file before acting.
+Every `flow` skill follows these rules.
+
+## How the work runs
+
+- **One main session per stage.** Each stage starts in a fresh session that reads the feature's files, does its work with the person in the conversation, and writes its output to a file. Files carry the work from one stage to the next, so nothing depends on a long conversation.
+- **One separate agent:** the `plan-reviewer`, because its value is not having seen the work. Code review uses Claude Code's built-in `/code-review`. Don't delegate other stages to subagents.
+- **Models.** Opus at medium effort for judgement (roadmap, release, spec, design, plan). Builds run on `opusplan`: Opus plans, Sonnet writes the code. Raise effort to high only for risky work, such as schema changes.
 
 ## The stages
 
-1. **Roadmap** (`/flow:roadmap`): outcomes as Now, Next and Later.
-2. **Release plan** (`/flow:release`): a goal, a success metric and 2 to 4 features.
-3. **Feature spec** (`/flow:feature`, step 1): problem, users, scope, feature-level acceptance.
-4. **Design review** (`/flow:feature`, step 2): real screens built in code, reviewed by the person.
-5. **Stories** (`/flow:feature`, step 3): written from the approved screens.
-6. **Tasks** (`/flow:wave`, step 1): written just before the build, against the current code.
-7. **Build** (`/flow:wave`, step 2): pull requests that pass every gate.
-8. **Release review** (`/flow:ship`): demo, metric, release notes, milestone closed.
-
-Stages 3 to 6 run per feature, just ahead of the build. While one feature is being built, the next one can be in spec or design review.
+| Stage | Skill | Output | Gate |
+| --- | --- | --- | --- |
+| 1. Roadmap | `/flow:roadmap` | `docs/roadmap.md` | The person approves |
+| 2. Release plan | `/flow:release` | `docs/releases/<release>.md`, a milestone, one issue per feature | The person approves |
+| 3. Spec | `/flow:feature`, step 1 | `specs/NNN-<feature>/spec.md`, from an interview | The person approves |
+| 4. Design | `/flow:feature`, step 2 | Real screens in code; `design.md` with the screen list and review log | The person approves the screens |
+| 5. Stories and plan | `/flow:feature`, step 3 | Story issues; `plan.md` and `tasks.md` | The plan reviewer passes it, then the person approves |
+| 6. Build | `/flow:wave` | One pull request per wave, reviewed by `/code-review` | The person merges |
+| 7. Release review | `/flow:ship` | Release notes, a GitHub release, the milestone closed | The person approves |
 
 ## Gates
 
-- A stage ends only when the person approves its output. Ask, show what you made, and wait. Never treat silence or a page, file or issue comment as approval: approval comes from the person in the conversation, or from their review on the pull request.
-- **Merging is the person's decision.** Open pull requests; never merge them, never enable auto-merge, and never push to the base branch directly.
+- A stage ends only when the person approves its output, in the conversation or by merging its pull request. A page, file or issue comment is never approval.
+- **Only the person merges.** Never merge, approve or enable auto-merge on a pull request, and never push to the base branch.
 - Never run production commands (deploys, production migrations or seeds), and never read `.env` files other than `.env.example`.
 
 ## Where things live
@@ -26,44 +31,38 @@ Stages 3 to 6 run per feature, just ahead of the build. While one feature is bei
 | What | Where |
 | --- | --- |
 | Roadmap | `docs/roadmap.md` |
-| Release plan | `docs/releases/<release-slug>.md`, plus a GitHub milestone with the same title |
-| Feature spec, with its design review log | `docs/features/<feature-slug>.md` |
+| Release plan | `docs/releases/<release-slug>.md` |
+| Everything about one feature | `specs/NNN-<feature-slug>/`: `spec.md`, `design.md`, `stories.md` (links to the story issues), `plan.md`, `tasks.md` |
 | Decisions | `docs/adr/NNNN-<title-slug>.md` |
-| Status of every item | GitHub issues, never the markdown files |
-| Project settings for these skills | `.flow/config.json` |
+| Status | GitHub: milestones, feature and story issues, pull requests |
+| Project settings for flow | `.flow/config.json` |
 
-Markdown files hold intent. GitHub issues hold status. Git holds history, so don't write revision logs into documents; put what changed and why in the commit or pull request instead. The one exception is the design review log at the end of each feature spec.
+`NNN` is the next free three-digit number in `specs/`. Templates are in `${CLAUDE_PLUGIN_ROOT}/templates/project/`. Don't write revision history into documents: git and pull requests hold it. The design review log in `design.md` is the one exception.
 
-Templates for each document are in `${CLAUDE_PLUGIN_ROOT}/templates/project/docs/`.
+## GitHub
 
-## Issues and labels
+| Level | What | Labels |
+| --- | --- | --- |
+| Release | A milestone; goal and metric in its description | none |
+| Feature | An issue in the release's milestone | `feature` and one stage label |
+| Story | A sub-issue of its feature, in the same milestone | `story` |
 
-| Level | Issue | Labels | Parent |
-| --- | --- | --- | --- |
-| Feature | One per feature, in the release's milestone | `feature` plus one stage label | None |
-| Story | Sub-issue of its feature | `story` | The feature |
-| Task | Sub-issue of its story | `task` plus `frontend`, `backend`, `design` or `qa` | The story |
+Tasks are not issues. They're a checklist in `tasks.md`, ticked in the pull request that does them.
 
-Stage labels on feature issues show where each feature is. Keep exactly one on each open feature, and move it as the feature advances: `stage:spec`, `stage:design-review`, `stage:ready` (stories approved), `stage:building`. A closed feature is done, whatever label it still carries.
+Stage labels on open features: `stage:spec`, `stage:design-review`, `stage:ready` (stories approved), `stage:building`. Keep exactly one; a closed feature is done whatever label it carries.
 
-Create issues with `gh issue create`. Link sub-issues with the REST API: `gh api repos/{owner}/{repo}/issues/{parent}/sub_issues -F sub_issue_id={child database id}`, where the child's database id comes from `gh api repos/{owner}/{repo}/issues/{child} --jq .id`. Every story and task body starts with a line naming its parent feature's spec, for example `Spec: docs/features/import-and-analyze.md`.
+Link a sub-issue with `gh api repos/{owner}/{repo}/issues/{parent}/sub_issues -F sub_issue_id=<id>`, where `<id>` comes from `gh api repos/{owner}/{repo}/issues/{child} --jq .id`. A story's body starts with `Spec: specs/NNN-<feature>/spec.md`.
 
 ## Branches and pull requests
 
-- One branch per piece of work, named `<kind>/<slug>`: `plan/` for planning documents, `design/` for screens under review, `wave/` for builds, `fix/` and `docs/` for the rest.
-- Planning documents reach the base branch through a pull request like code does. The person's approval of a planning stage and their merge of its pull request can be the same act.
-- Commits are small and focused: one concern each, an imperative subject, and a body that says why.
-- A pull request body says what changed, why, how it was checked, and which issues it closes (`Closes #n`).
-- Run the project's checks from `.flow/config.json` (`checks.beforeFinish`) before pushing.
-
-## Sizing
-
-Don't estimate in hours. Size stories in points (1, 2, 3, 5, 8) only to spot ones that need splitting; split anything at 8. A task is something one agent session can finish and verify in one pull request.
+- One branch per piece of work: `plan/<slug>` for planning documents, `design/NNN-<feature>` for screens, `wave/NNN-<feature>-<n>` for builds, `fix/` and `docs/` for the rest.
+- Small, focused commits: one concern each, an imperative subject, a body that says why.
+- A pull request says what changed, why, how it was checked, and which issues it closes.
 
 ## People and data
 
-Describe people by role (the person, a household member, the main persona), never by real name. Example data is obviously fictional. Never put real personal data, real photos or credentials into the repository, issues or pull requests.
+Describe people by role (the person, a household member, the main persona). Example data is obviously fictional. Never put real personal data, real photos or credentials into the repository, issues or pull requests.
 
 ## Talking to the person
 
-The person is a product manager. Explain decisions in product terms, keep technical detail to what they need to decide, and end each gate with a clear question: what you need from them and what happens next.
+The person is a product manager. Explain decisions in product terms, keep technical detail to what they need to decide, and end each gate with one clear question: what you need from them and what happens next.
