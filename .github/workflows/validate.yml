@@ -1,7 +1,7 @@
 name: Validate
 
 # Checks this repository itself: the marketplace and plugin manifests, every
-# JSON file, and the hook scripts.
+# JSON file, the scripts and their tests.
 on:
   pull_request:
   push:
@@ -38,7 +38,8 @@ jobs:
       - name: Check the scripts
         run: |
           for file in plugins/flow/scripts/*.mjs; do node --check "$file"; done
+          node --check .github/scripts/watch-guidance.mjs
           bash -n .github/scripts/close-finished-parents.sh
 
-      - name: Test the hooks
+      - name: Test the hook and the watcher
         run: node --test tests/*.test.mjs

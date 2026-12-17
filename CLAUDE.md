@@ -14,7 +14,11 @@ describes the process and why it's built this way.
   templates in `templates/project/`.
 - `.github/workflows/`: `node-ci.yml` and `close-finished-parents.yml` are
   reusable workflows projects call; `validate.yml` checks this repository.
-- `tests/`: tests for the hook. `evals/`: scenarios for the skills.
+- `watch/`: the guidance watcher's sources and the weekly triage instructions;
+  the watcher itself is `.github/workflows/watch-guidance.yml` with its script
+  in `.github/scripts/`. Snapshots live on the `watch-data` branch.
+- `tests/`: tests for the hook and the watcher. `evals/`: scenarios for the
+  skills.
 
 ## Checks
 
