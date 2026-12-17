@@ -80,6 +80,18 @@ A parent issue closes itself when its last sub-issue closes. `/flow:status` repo
 
 On a subscription, cost is how fast you reach your usage limits, which chat shares. The process keeps it down by running one main session instead of many agents, reviewing each pull request once, writing code with Sonnet, starting each step with a fresh, small context, and keeping `CLAUDE.md` short with area rules in `.claude/rules/`. Check `/usage` weekly: it breaks usage down by skill and subagent.
 
+## Keeping up with guidance
+
+Claude Code ships several releases a week, and the guidance this process rests on keeps moving. Two pieces keep the process current without asking for daily attention:
+
+- **The watcher** (`.github/workflows/watch-guidance.yml`) runs daily on GitHub Actions, free on a public repository and with no AI. It checks the sources in `watch/sources.json` (the Claude Code changelog, the docs pages the process depends on, API pricing, Anthropic's engineering articles and Spec Kit's releases) and adds what changed to an open `guidance-inbox` issue.
+- **The weekly triage** is a cloud scheduled task that follows `watch/triage.md`. It sorts each change into one of three tiers:
+  - **Critical:** something the process relies on breaks, or prices move enough to change a choice. It gets its own issue that notifies the product manager, plus a draft pull request when the fix is clear.
+  - **Worth knowing:** one line in the month's `guidance-digest` issue, read in the monthly process review.
+  - **Noise:** logged only.
+
+Nothing changes the process automatically: fixes arrive as pull requests the product manager merges. Dependabot keeps the GitHub Actions versions current. The rhythm on top is a monthly review (the digest, `/usage`, `/insights`) and a deeper review each quarter.
+
 ## Decisions
 
 | Decision | Choice | Why |
@@ -95,3 +107,4 @@ On a subscription, cost is how fast you reach your usage limits, which chat shar
 | Feature folders | `specs/NNN-feature/`, Spec Kit's layout | Familiar, and keeps everything about a feature together and versioned |
 | Build model | `opusplan` for the first two features, then decide from the numbers | Sonnet costs half as much as Opus |
 | Project template | Lives in the plugin and is applied by `/flow:init` | Works for existing projects too, and stays versioned with the skills |
+| Guidance updates | A free daily watcher, a weekly AI triage, and a notification only for critical changes | Changes land almost daily, but only a few a year need action; weekly triage costs about 4 short runs a month |
