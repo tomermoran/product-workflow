@@ -1,4 +1,4 @@
-// Tests for the flow hooks, run against throwaway git repositories.
+// Tests for the flow before-finish hook, run against throwaway git repositories.
 // Run with: node --test tests/
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -16,14 +16,13 @@ function git(dir, ...args) {
 
 // A repo with one commit on main, a feature branch checked out, and a flow
 // config whose checks append to a log file so tests can see what ran.
-function makeRepo({ beforeFinish = ["echo ran >> checks.log"], lintFile } = {}) {
+function makeRepo({ beforeFinish = ["echo ran >> checks.log"] } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), "flow-hooks-"));
   git(dir, "init", "-q", "-b", "main");
   git(dir, "config", "user.email", "test@example.com");
   git(dir, "config", "user.name", "Test");
   mkdirSync(path.join(dir, ".flow"));
   const checks = { filePattern: "\\.ts$", beforeFinish };
-  if (lintFile) checks.lintFile = lintFile;
   writeFileSync(path.join(dir, ".flow", "config.json"), JSON.stringify({ baseBranch: "main", checks }));
   writeFileSync(path.join(dir, ".gitignore"), "checks.log\n");
   writeFileSync(path.join(dir, "README.md"), "hello\n");
@@ -95,26 +94,9 @@ test("before-finish lets Claude stop when already continuing from this hook", ()
   assert.equal(runHook("check-before-stop.mjs", dir, { stop_hook_active: true }), null);
 });
 
-test("hooks do nothing without .flow/config.json", () => {
+test("the hook does nothing without .flow/config.json", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "flow-hooks-none-"));
   git(dir, "init", "-q");
   writeFileSync(path.join(dir, "a.ts"), "x\n");
   assert.equal(runHook("check-before-stop.mjs", dir), null);
-  assert.equal(runHook("lint-file.mjs", dir, { tool_input: { file_path: path.join(dir, "a.ts") } }), null);
-});
-
-test("lint-file blocks on a failing lint and passes the file path", () => {
-  const dir = makeRepo({ lintFile: "echo problem in {file} && exit 1" });
-  const file = path.join(dir, "a.ts");
-  writeFileSync(file, "x\n");
-  const out = runHook("lint-file.mjs", dir, { tool_input: { file_path: file } });
-  assert.equal(out.decision, "block");
-  assert.match(out.reason, /problem in a\.ts/);
-});
-
-test("lint-file ignores files outside the pattern", () => {
-  const dir = makeRepo({ lintFile: "exit 1" });
-  const file = path.join(dir, "notes.md");
-  writeFileSync(file, "x\n");
-  assert.equal(runHook("lint-file.mjs", dir, { tool_input: { file_path: file } }), null);
 });
