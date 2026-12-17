@@ -1,0 +1,15 @@
+name: Close finished parents
+
+# When an issue closes, close its parent once all of the parent's sub-issues
+# are closed, so a story closes when its last task does and a feature when its
+# last story does.
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  close-parents:
+    uses: tomermoran/product-workflow/.github/workflows/close-finished-parents.yml@main

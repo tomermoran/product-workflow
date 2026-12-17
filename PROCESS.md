@@ -1,0 +1,97 @@
+# The process
+
+One product development process for every project, built for AI agents doing most of the building and a product manager making the calls.
+
+## Principles
+
+- **A chain of steps with a human check between each.** Anthropic's guidance for fixed, decomposable work: simpler and more reliable than a team of agents.
+- **One main session per step; files carry the work.** Each step starts fresh, reads the feature's folder, and writes its output there. Nothing depends on a long conversation.
+- **Separate agents only where independence matters.** The plan reviewer and the code review haven't seen the work being made; everything else runs in the main session with the product manager.
+- **Real screens before stories.** Stories describe what the product manager approved on screen.
+- **Plan only as far ahead as is useful.** Specs before the build; tasks right before it; no hour estimates.
+- **Enforce with tools what must never bend.** Hooks, CI and branch protection for hard rules; written guidance for judgement.
+- **One source of truth for each thing.** Code for screens, GitHub for status, git for history, the feature folder for intent.
+
+## Stages
+
+| Stage | Output | Runs in | Approval |
+| --- | --- | --- | --- |
+| 1. Roadmap | `docs/roadmap.md` | Main session, Opus | The outcomes and their order |
+| 2. Release plan | `docs/releases/<release>.md`, a milestone, one issue per feature | Main session, Opus | Goal, metric and 2 to 4 features |
+| 3. Spec | `specs/NNN-feature/spec.md`, from an interview | Main session, Opus | The spec |
+| 4. Design | Clickable screens, an overview board, `design.md` with the review log | Main session, Opus | The screens, after review rounds |
+| 5. Stories and plan | Story issues, `plan.md`, `tasks.md` in waves | Main session, Opus, then the plan reviewer | The stories and the plan |
+| 6. Build | One pull request per wave | Cloud session, `opusplan` | The product manager merges |
+| 7. Release review | Release notes, a GitHub release, the milestone closed | Main session, Opus, then the plan reviewer | Shipping |
+
+Steps 3 to 5 run per feature, just ahead of the build. While one feature is being built, the next can be in spec or design, in another session.
+
+## A feature's folder
+
+```
+specs/NNN-feature/
+  spec.md      problem, users, scope, feature-level acceptance, screens to design
+  design.md    the approved screens, new components, the design review log
+  stories.md   links to the story issues
+  plan.md      technical approach, data changes, how each criterion is proved, risks
+  tasks.md     the checklist, grouped into waves; each wave is one pull request
+```
+
+The layout follows GitHub's Spec Kit, the most widely used spec-driven toolkit, so it's familiar to anyone who knows it.
+
+## Design review
+
+Code is the source of truth for screens; review surfaces are generated from it.
+
+1. **Clickable preview.** Screens built from real components with sample data, on a design branch whose pull request gets a preview link where the project has preview deployments.
+2. **Overview board.** A Storybook page per flow with every screen, state, viewport and theme.
+3. **Figma capture, optional.** For review rounds with other people: a page per viewport or theme, a section per flow, each capture a dated snapshot. On Figma's free plan, captures are batched once per release, and a screen exporter produces images when the agent allowance runs out.
+
+The designer is Claude in the main session, so the product manager's feedback reaches the work directly.
+
+## Building
+
+- **Model:** `opusplan`, where Opus plans and Sonnet writes the code. Raise effort for risky waves such as schema changes.
+- **Finish line:** every task in the wave ticked with a test proving it, the project's checks passing, no Important findings from `/code-review`, CI green. The Stop hook won't let a session finish while checks fail; for unattended runs, the product manager can also set the finish line as a `/goal`.
+- **Unattended:** builds run in cloud sessions that keep going with the computer off. Branch protection on `main` and the product manager's merge are the final gates.
+
+## Tracking progress
+
+| Level | In GitHub | Progress shown by |
+| --- | --- | --- |
+| Release | A milestone, with goal and metric | Its share of issues closed |
+| Feature | An issue with a stage label (`stage:spec`, `stage:design-review`, `stage:ready`, `stage:building`) | Its stage, then its stories closing |
+| Story | A sub-issue of the feature | Closed by the pull request that finishes it |
+| Task | A line in `tasks.md` | Ticked in the pull request that does it |
+
+A parent issue closes itself when its last sub-issue closes. `/flow:status` reports progress, what's waiting on the product manager, what's blocked, and how long pull requests take to merge.
+
+## Quality gates
+
+| Gate | When | What it checks |
+| --- | --- | --- |
+| Before-finish hook | Before Claude finishes any turn with code changes | The project's lint, typecheck and fast tests, over everything not yet on the base branch |
+| Plan reviewer | Before stories are approved; at release review | Coverage, scope, story quality, plan risks |
+| `/code-review` | Before each pull request is handed over | The project's `REVIEW.md` and `CLAUDE.md` rules and the stories' acceptance criteria |
+| CI | Every pull request | Lint, typecheck, tests, evals, build |
+| Branch protection | Merging to `main` | A pull request with CI passing |
+
+## Cost
+
+On a subscription, cost is how fast you reach your usage limits, which chat shares. The process keeps it down by running one main session instead of many agents, reviewing each pull request once, writing code with Sonnet, starting each step with a fresh, small context, and keeping `CLAUDE.md` short with area rules in `.claude/rules/`. Check `/usage` weekly: it breaks usage down by skill and subagent.
+
+## Decisions
+
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Name | Repository `product-workflow`; plugin `flow` | A descriptive repository name; a short prefix for daily use |
+| Merge rule | The product manager approves every merge | Merges to `main` deploy to production |
+| Release cadence | By scope, 2 to 4 features per release | Solo work with no outside commitments; small releases still give frequent finish lines |
+| Previews | Each preview gets its own database of sample data | Design review judges real behaviour |
+| Plan reviewer | On every feature, and at each release review | Gaps are cheapest to fix before the build |
+| Agents | One main session per step; separate agents only for the plan reviewer and code review | Sequential work is cleaner in one session, and multi-agent runs cost 3 to 10 times the tokens (Anthropic) |
+| Code review | Built-in `/code-review`, once per pull request, before handover | Already reads `REVIEW.md`, runs in a fresh context, works on any plan; reviewing every push doubled the cost |
+| Tasks | A checklist in `tasks.md`, not issues | Tare created 620 task issues for 105 merged pull requests |
+| Feature folders | `specs/NNN-feature/`, Spec Kit's layout | Familiar, and keeps everything about a feature together and versioned |
+| Build model | `opusplan` for the first two features, then decide from the numbers | Sonnet costs half as much as Opus |
+| Project template | Lives in the plugin and is applied by `/flow:init` | Works for existing projects too, and stays versioned with the skills |

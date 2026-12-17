@@ -1,0 +1,25 @@
+name: Close finished parents
+
+# Reusable workflow: when an issue closes, close its parent (and grandparent)
+# once every sub-issue is closed, so a feature closes itself when its last
+# story does. A project calls it on `issues: closed`.
+on:
+  workflow_call:
+
+jobs:
+  close-parents:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: tomermoran/product-workflow
+          sparse-checkout: .github/scripts
+          path: .product-workflow
+
+      - run: bash .product-workflow/.github/scripts/close-finished-parents.sh "$ISSUE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}

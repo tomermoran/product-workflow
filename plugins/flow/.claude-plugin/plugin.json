@@ -1,0 +1,11 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "description": "A product development process for AI-agent-built projects: roadmap, releases, feature specs, design review on real screens, stories, just-in-time tasks, waves of pull requests and release reviews.",
+  "author": {
+    "name": "tomermoran"
+  },
+  "homepage": "https://github.com/tomermoran/product-workflow",
+  "repository": "https://github.com/tomermoran/product-workflow",
+  "keywords": ["product management", "spec-driven development", "design review", "releases", "quality gates"]
+}
