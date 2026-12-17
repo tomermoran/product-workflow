@@ -4,9 +4,10 @@
 
 First version of the `flow` plugin and the shared workflows.
 
-- Skills: `init`, `roadmap`, `release`, `feature` (spec, design review on real screens, stories), `wave` (just-in-time tasks and builds), `review`, `ship`, `status`, `sync-spec`, `adr`.
-- Agents: strategist, feature planner, designer, story writer, tech lead, plan reviewer, code reviewer, change manager.
-- Hooks: lint after each edit; the project's checks before the agent finishes, covering committed and uncommitted work on the branch, remembered per state so they don't rerun needlessly.
+- Skills: `init`, `roadmap`, `release`, `feature` (spec by interview, design on real screens, stories with plan and tasks), `wave` (builds), `ship`, `status`, `sync-spec`, `adr`.
+- One separate agent, the plan reviewer. Every other step runs in the main session; code review uses Claude Code's built-in `/code-review` with each project's `REVIEW.md`.
+- One folder per feature, `specs/NNN-feature/`, in Spec Kit's layout; tasks are a checklist in `tasks.md`, not issues.
+- A before-finish hook that runs each project's checks over committed and uncommitted work on the branch, remembered per state so it doesn't rerun needlessly.
 - A screen exporter that saves Storybook screens as images for Figma.
-- Shared workflows: Node CI, Claude pull request review, closing finished parent issues.
+- Shared workflows: Node CI and closing finished parent issues.
 - A project template applied by `/flow:init`.
