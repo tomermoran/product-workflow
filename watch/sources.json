@@ -1,0 +1,21 @@
+{
+  "$comment": "Sources the guidance watcher checks daily. kind: changelog (new versions), page (text changes), links (new links matching a pattern), github-releases (new releases).",
+  "sources": [
+    { "id": "claude-code-changelog", "kind": "changelog", "url": "https://code.claude.com/docs/en/changelog.md" },
+    { "id": "best-practices", "kind": "page", "url": "https://code.claude.com/docs/en/best-practices.md" },
+    { "id": "costs", "kind": "page", "url": "https://code.claude.com/docs/en/costs.md" },
+    { "id": "model-config", "kind": "page", "url": "https://code.claude.com/docs/en/model-config.md" },
+    { "id": "skills", "kind": "page", "url": "https://code.claude.com/docs/en/skills.md" },
+    { "id": "sub-agents", "kind": "page", "url": "https://code.claude.com/docs/en/sub-agents.md" },
+    { "id": "hooks", "kind": "page", "url": "https://code.claude.com/docs/en/hooks.md" },
+    { "id": "plugins", "kind": "page", "url": "https://code.claude.com/docs/en/plugins/overview.md" },
+    { "id": "code-review", "kind": "page", "url": "https://code.claude.com/docs/en/code-review.md" },
+    { "id": "goal", "kind": "page", "url": "https://code.claude.com/docs/en/goal.md" },
+    { "id": "scheduled-tasks", "kind": "page", "url": "https://code.claude.com/docs/en/routines.md" },
+    { "id": "memory", "kind": "page", "url": "https://code.claude.com/docs/en/memory.md" },
+    { "id": "claude-code-on-the-web", "kind": "page", "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md" },
+    { "id": "api-pricing", "kind": "page", "url": "https://platform.claude.com/docs/en/about-claude/pricing.md" },
+    { "id": "anthropic-engineering", "kind": "links", "url": "https://www.anthropic.com/engineering", "pattern": "/(?:engineering|research)/[a-z0-9-]+" },
+    { "id": "spec-kit", "kind": "github-releases", "repo": "github/spec-kit" }
+  ]
+}

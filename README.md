@@ -50,7 +50,8 @@ Steps 3 to 5 run per feature, just ahead of the build, each in a fresh session t
 | `plugins/flow/templates/project/` | What `/flow:init` adds to a project, and the templates the skills write from |
 | `plugins/flow/reference/conventions.md` | The rules every skill follows |
 | `.github/workflows/` | Shared workflows projects call: Node CI and closing finished parent issues |
-| `tests/`, `evals/` | Tests for the hook, and evaluation scenarios for the skills |
+| `watch/`, `.github/workflows/watch-guidance.yml` | The guidance watcher's sources and the weekly triage instructions (see `PROCESS.md`) |
+| `tests/`, `evals/` | Tests for the hook and the watcher, and evaluation scenarios for the skills |
 
 ## Status
 

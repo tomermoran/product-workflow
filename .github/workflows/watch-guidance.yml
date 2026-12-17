@@ -1,0 +1,70 @@
+name: Watch guidance
+
+# Daily, free: checks the sources in watch/sources.json and adds anything that
+# changed to the open "guidance-inbox" issue. No AI runs here; the weekly
+# triage task reads the inbox. Snapshots live on the watch-data branch.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: watch-guidance
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Load the last snapshots
+        run: |
+          if git ls-remote --exit-code --heads origin watch-data >/dev/null; then
+            git fetch --depth=1 origin watch-data
+            git worktree add .watch-data FETCH_HEAD
+          else
+            git worktree add --detach .watch-data
+            git -C .watch-data checkout --orphan watch-data
+            git -C .watch-data rm -rfq .
+          fi
+
+      - name: Check the sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/watch-guidance.mjs watch/sources.json .watch-data "$RUNNER_TEMP/report.md"
+
+      - name: Save the snapshots
+        working-directory: .watch-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -qm "Snapshot $(date -u +%F)"
+            git push origin HEAD:refs/heads/watch-data
+          fi
+
+      - name: Add changes to the inbox
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          [ -f "$report" ] || { echo "Nothing changed."; exit 0; }
+          gh label create guidance-inbox --color c5def5 --description "Raw changes waiting for the weekly triage" 2>/dev/null || true
+          issue=$(gh issue list --label guidance-inbox --state open --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then
+            gh issue create --label guidance-inbox --title "Guidance inbox" \
+              --body "Changes the daily watcher found. The weekly triage reads this issue, sorts each change and closes it." >/dev/null
+            issue=$(gh issue list --label guidance-inbox --state open --json number --jq '.[0].number')
+          fi
+          gh issue comment "$issue" --body-file "$report"
