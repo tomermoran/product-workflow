@@ -5,7 +5,7 @@ Every `flow` skill follows these rules.
 ## How the work runs
 
 - **One main session per stage.** Each stage starts in a fresh session that reads the feature's files, does its work with the person in the conversation, and writes its output to a file. Files carry the work from one stage to the next, so nothing depends on a long conversation.
-- **One separate agent:** the `plan-reviewer`, because its value is not having seen the work. Code review uses Claude Code's built-in `/code-review`. Don't delegate other stages to subagents.
+- **Two separate agents, both because their value is independence:** the `plan-reviewer`, which hasn't seen the work being made, and the `first-time-user`, which knows nothing about the project and sees only the running product (`reference/first-use.md`). Code review uses Claude Code's built-in `/code-review`. Don't delegate other stages to subagents.
 - **Models.** Opus at medium effort for judgement (roadmap, release, spec, design, plan). Builds run on `opusplan`: Opus plans, Sonnet writes the code. Raise effort to high only for risky work, such as schema changes.
 
 ## The stages

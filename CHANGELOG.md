@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- New agent, `first-time-user`: uses the product as someone who knows nothing about the project, through a browser only, and reports its first impression, how it tried each goal, how it understands the product, unclear words and the problems it hit.
+- The first-use check (`reference/first-use.md`) runs it on the screens in design review and on the running release in `/flow:ship`, then compares its understanding with the spec: understood, misunderstood, never discovered.
+- `/flow:init` adds a Playwright browser server to `.mcp.json` for projects with a user interface, and a `firstUse` section to `.flow/config.json`.
+
 ## 0.1.0
 
 First version of the `flow` plugin and the shared workflows.

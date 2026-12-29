@@ -45,10 +45,10 @@ Steps 3 to 5 run per feature, just ahead of the build, each in a fresh session t
 | Path | What it is |
 | --- | --- |
 | `plugins/flow/skills/` | The skills you run, one folder each. `feature` loads one guide per step |
-| `plugins/flow/agents/plan-reviewer.md` | The one separate agent: an independent check of each feature's plan, and of each release |
+| `plugins/flow/agents/` | The two separate agents: the plan reviewer, an independent check of each feature's plan and each release; and the first-time user, which uses the product with no knowledge of the project |
 | `plugins/flow/hooks/`, `plugins/flow/scripts/` | The before-finish check, and a screen exporter for Figma |
 | `plugins/flow/templates/project/` | What `/flow:init` adds to a project, and the templates the skills write from |
-| `plugins/flow/reference/conventions.md` | The rules every skill follows |
+| `plugins/flow/reference/` | The rules every skill follows, and how to run the first-use check |
 | `.github/workflows/` | Shared workflows projects call: Node CI and closing finished parent issues |
 | `watch/`, `.github/workflows/watch-guidance.yml` | The guidance watcher's sources and the weekly triage instructions (see `PROCESS.md`) |
 | `tests/`, `evals/` | Tests for the hook and the watcher, and evaluation scenarios for the skills |

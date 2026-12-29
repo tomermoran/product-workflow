@@ -8,7 +8,7 @@ describes the process and why it's built this way.
 
 - `.claude-plugin/marketplace.json`: the marketplace, listing `flow`.
 - `plugins/flow/`: the plugin. Skills in `skills/<name>/SKILL.md` (the
-  `feature` skill keeps one guide per step beside it), the plan reviewer in
+  `feature` skill keeps one guide per step beside it), the plan reviewer and the first-time user in
   `agents/`, the before-finish hook in `hooks/hooks.json` with its script in
   `scripts/`, shared rules in `reference/conventions.md`, and project
   templates in `templates/project/`.
@@ -38,7 +38,7 @@ scenarios by hand before releasing a change to a skill.
   with each other and with the skills.
 - Keep skills short: `SKILL.md` under 500 lines, details one file away.
 - Don't add agents. A step runs in the main session unless independence is
-  the point, as for the plan reviewer.
+  the point, as for the plan reviewer and the first-time user.
 - The hook does nothing in a project without `.flow/config.json`, and never
   loops: it respects `stop_hook_active`.
 - Write for a product manager: plain words, decisions in product terms.
