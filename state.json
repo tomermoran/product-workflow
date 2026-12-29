@@ -304,59 +304,59 @@
         "2.0.70",
         "2.0.69"
       ],
-      "checkedAt": "2026-12-28T13:12:15.260Z"
+      "checkedAt": "2026-12-29T12:37:04.546Z"
     },
     "best-practices": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.323Z"
+      "checkedAt": "2026-12-29T12:37:04.595Z"
     },
     "costs": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.413Z"
+      "checkedAt": "2026-12-29T12:37:04.635Z"
     },
     "model-config": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.463Z"
+      "checkedAt": "2026-12-29T12:37:04.692Z"
     },
     "skills": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.574Z"
+      "checkedAt": "2026-12-29T12:37:04.730Z"
     },
     "sub-agents": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.656Z"
+      "checkedAt": "2026-12-29T12:37:04.790Z"
     },
     "hooks": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.734Z"
+      "checkedAt": "2026-12-29T12:37:04.849Z"
     },
     "plugins": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.773Z"
+      "checkedAt": "2026-12-29T12:37:04.889Z"
     },
     "code-review": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.813Z"
+      "checkedAt": "2026-12-29T12:37:04.919Z"
     },
     "goal": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.864Z"
+      "checkedAt": "2026-12-29T12:37:04.954Z"
     },
     "scheduled-tasks": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.913Z"
+      "checkedAt": "2026-12-29T12:37:05.012Z"
     },
     "memory": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:15.964Z"
+      "checkedAt": "2026-12-29T12:37:05.049Z"
     },
     "claude-code-on-the-web": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:16.014Z"
+      "checkedAt": "2026-12-29T12:37:05.086Z"
     },
     "api-pricing": {
       "failures": 0,
-      "checkedAt": "2026-12-28T13:12:16.133Z"
+      "checkedAt": "2026-12-29T12:37:05.245Z"
     },
     "anthropic-engineering": {
       "failures": 0,
@@ -385,7 +385,7 @@
         "https://www.anthropic.com/research/redesigning-source-control",
         "https://www.anthropic.com/research/writing-tools-for-agents"
       ],
-      "checkedAt": "2026-12-28T13:12:16.296Z"
+      "checkedAt": "2026-12-29T12:37:05.391Z"
     },
     "spec-kit": {
       "failures": 0,
@@ -411,7 +411,7 @@
         "v1.2.4",
         "v1.2.3"
       ],
-      "checkedAt": "2026-12-28T13:12:16.883Z"
+      "checkedAt": "2026-12-29T12:37:05.922Z"
     }
   }
 }
