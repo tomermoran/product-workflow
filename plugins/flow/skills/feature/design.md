@@ -14,6 +14,10 @@ Screens are presentational: data comes in as props, with no data access or busin
 
 Check your work before showing it: run the checks in `checks.beforeFinish` and the story tests, and look at the screens yourself (screenshots of the stories) against the spec.
 
+### First-use check
+
+Before showing the person, find out whether the screens explain themselves: follow `${CLAUDE_PLUGIN_ROOT}/reference/first-use.md` in **screens** mode with the `first-time-user` agent. Fix anything that's clearly a mistake (a missing label, a dead end) before the review. Bring the rest to the person as proposals, with the summary.
+
 ## Show the person
 
 Commit, push, and open a **draft** pull request "Design: <feature>" that lists every screen and state with links:
@@ -21,7 +25,7 @@ Commit, push, and open a **draft** pull request "Design: <feature>" that lists e
 - The preview deployment, if the repository gets one for pull requests (link the Storybook or prototype page once it's up).
 - Otherwise, how to open it locally, for example `npm run storybook` and the `Screens/<Feature>` section.
 
-Write `specs/NNN-<feature-slug>/design.md` from the template: the screen list with links, new components, and the review log.
+Write `specs/NNN-<feature-slug>/design.md` from the template: the screen list with links, new components, a link to `first-use.md`, and the review log.
 
 ### Figma, optional
 
