@@ -32,6 +32,7 @@ On a branch `flow/init`. Never overwrite an existing file wholesale; merge into 
 | `specs/` | `specs/` | Create the folder with a `README.md` saying it holds one folder per feature. Don't copy `_template`; the skills read it from the plugin. |
 | `.github/workflows/ci.yml` | same | Only if the project has no CI. Set `checks` to the project's commands. |
 | `.github/workflows/close-finished-parents.yml` | same | Closes stories and features once their sub-issues close. |
+| `.mcp.json` | same | Projects with a user interface only: the browser the `first-time-user` agent uses. Merge into an existing file. Set `firstUse` in `.flow/config.json` to how the app starts locally, or `enabled: false` with no interface. |
 
 **Slim `CLAUDE.md` for existing projects.** It loads on every request, so it should stay under about 200 lines and hold only what Claude can't learn from the code. Propose moving rules that apply to one area into `.claude/rules/<area>.md` with a `paths:` filter, so they load only when Claude works there (for example design-system rules scoped to the components folder). Move multi-step procedures into skills. Keep every rule; only where it lives changes.
 
@@ -51,3 +52,4 @@ List these with exact clicks in your final message:
 2. **Add the flow plugin to their claude.ai account** at claude.ai/customize/plugins (marketplace `tomermoran/product-workflow`), so cloud sessions load it too.
 3. **Protect the base branch:** Settings → Rules → Rulesets → New branch ruleset, targeting the default branch: "Require a pull request before merging", "Require status checks to pass" (the CI check shows as `ci / check` after its first run, or `check` for a project's own CI), and "Block force pushes".
 4. **Delete merged branches automatically:** Settings → General → "Automatically delete head branches".
+5. **For the first-use check in cloud sessions:** make sure the cloud environment can run a browser: add `npx playwright install --with-deps chromium` to its setup script if the project doesn't install one already. On their own computer, approve the `playwright` server once when Claude Code asks.

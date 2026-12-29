@@ -17,5 +17,10 @@
       "fileUrl": ""
     }
   },
+  "firstUse": {
+    "enabled": true,
+    "appUrl": "http://localhost:3000",
+    "start": "npm run dev"
+  },
   "evals": []
 }
