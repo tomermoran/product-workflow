@@ -32,6 +32,10 @@ Start what the agent will open:
   never the Storybook sidebar: story names would tell it what things are.
 - **app:** the address in `firstUse.appUrl`. When `firstUse.start` is set, run
   that command in the background first and wait until the address answers.
+  When `appUrl` is empty, or the app can't run here (for example it needs
+  secrets this session doesn't have), skip app mode, tell the person why, and
+  offer screens mode on the release's screens instead. Never point the agent
+  at production: it would create real accounts and data.
 
 ## Brief the agent
 
