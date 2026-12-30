@@ -1,6 +1,6 @@
 ---
 name: first-time-user
-description: Uses the product as a first-time user who knows nothing about the project, then reports how it understood the product and where it struggled. It sees only the running app through a browser, never the code or the plans, which is the point. Use in /flow:feature step 2 and in /flow:ship, by following ${CLAUDE_PLUGIN_ROOT}/reference/first-use.md.
+description: Uses the product as a first-time user who knows nothing about the project, then reports how it understood the product and where it struggled. Start a new one every time; never resume an earlier one. It sees only the running app through a browser, never the code or the plans, which is the point. Use in /flow:feature step 2 and in /flow:ship, by following ${CLAUDE_PLUGIN_ROOT}/reference/first-use.md.
 tools: mcp__playwright__*
 disallowedTools: Read, Grep, Glob, Bash, Edit, Write, NotebookEdit, WebFetch, WebSearch, Skill
 ---

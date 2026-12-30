@@ -14,9 +14,9 @@ Screens are presentational: data comes in as props, with no data access or busin
 
 Check your work before showing it: run the checks in `checks.beforeFinish` and the story tests, and look at the screens yourself (screenshots of the stories) against the spec.
 
-### First-use check
+### Design review gate
 
-Before showing the person, find out whether the screens explain themselves: follow `${CLAUDE_PLUGIN_ROOT}/reference/first-use.md` in **screens** mode with the `first-time-user` agent. Fix anything that's clearly a mistake (a missing label, a dead end) before the review. Bring the rest to the person as proposals, with the summary.
+No draft reaches the person until it passes the design review gate in `${CLAUDE_PLUGIN_ROOT}/reference/first-use.md` ("Design review gate"): a fresh `first-time-user` agent reviews the draft, you revise what it rejects, and a new agent reviews again, up to three rounds. This applies to the first draft and to every revision after the person's feedback.
 
 ## Show the person
 
@@ -25,7 +25,7 @@ Commit, push, and open a **draft** pull request "Design: <feature>" that lists e
 - The preview deployment, if the repository gets one for pull requests (link the Storybook or prototype page once it's up).
 - Otherwise, how to open it locally, for example `npm run storybook` and the `Screens/<Feature>` section.
 
-Write `specs/NNN-<feature-slug>/design.md` from the template: the screen list with links, new components, a link to `first-use.md`, and the review log.
+Write `specs/NNN-<feature-slug>/design.md` from the template: the screen list with links, new components, a link to `first-use.md` (the gate's rounds), and the review log.
 
 ### Figma, optional
 
@@ -36,7 +36,7 @@ Only if `design.figma.enabled` is true and the person wants it for this round:
 
 ## Review rounds
 
-Ask the person to review the screens. For each round: apply the feedback, log it in `design.md` (date, feedback, what changed), push, and say what changed and where to look. If the design shows the spec should change, say so and update `spec.md` only with the person's agreement.
+Ask the person to review the screens, with the gate's summary. For each round: apply the feedback, log it in `design.md` (date, feedback, what changed), pass the design review gate again, push, and say what changed, where to look and the gate's result. If the design shows the spec should change, say so and update `spec.md` only with the person's agreement.
 
 ## Gate
 

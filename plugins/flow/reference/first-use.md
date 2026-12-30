@@ -11,8 +11,8 @@ lean positive. So a misunderstanding is strong evidence of a problem, while
 
 ## When it runs
 
-- **Feature step 2**, on the approved-to-be screens, before the person reviews
-  them. Mode: **screens** when the screens are built in Storybook
+- **Feature step 2**, as the **design review gate**: on every design draft,
+  before the person sees it (see below). Mode: **screens** when the screens are built in Storybook
   (`design.prototypes` is `storybook`); **app** on the design branch when
   they're built in the app itself (`design.prototypes` is `app`).
 - **`/flow:ship`**, on the running release, before the person decides whether to
@@ -93,6 +93,44 @@ and mark goals that need a missing feature or an unbuilt step as **not
 tested**, not as failures. Keep the rest with their severity, adjusting it
 where the product already answers the problem elsewhere, and say why.
 
+## Design review gate
+
+In feature step 2 the check is a gate, not a one-off report. A draft goes to
+the person only once it passes, or after three rounds.
+
+**Each round:**
+
+1. **A fresh reviewer.** Start a new `first-time-user` agent. Never resume or
+   message an earlier one, and never tell it there were earlier rounds, what
+   changed or what was found before: it must see the draft with clean eyes.
+   Give it the same brief every round, so rounds can be compared.
+2. **Compare and check** its report as above.
+3. **Verdict, by rule, not by judgement.** The draft is **rejected** if any of
+   these remain after checking:
+   - a Blocker or Major problem;
+   - a goal the screens are meant to support that ended in "Gave up" (not
+     "not tested");
+   - a "Misunderstood" or "Never discovered" point the spec cares about.
+
+   Otherwise it **passes**. Minor problems never block; they go to the person
+   as proposals.
+4. **Dismissals are visible.** You may set a finding aside only when the
+   screen shows it's wrong, or it comes only from the environment's limits.
+   Write each one down with the evidence. The person sees every dismissal.
+5. **Rejected → revise.** Change the screens to answer each finding (copy,
+   labels, flow, layout), within the spec. A finding that would change scope
+   goes to the person instead of being designed around. Run the project's
+   checks, commit, then start the next round.
+
+**After three rounds without a pass,** stop and show the person the draft
+with the open findings marked as not passed. More rounds would cost more than
+your judgement plus theirs.
+
+The write-up for the gate is one `first-use.md` with a **Rounds** table at the
+top (round, date, verdict, the findings that blocked, what changed), each
+dismissal with its evidence, then the latest round's full write-up as below.
+Earlier rounds' reports stay in the history.
+
 ## Write it up
 
 Save `first-use.md` with three parts:
@@ -108,6 +146,6 @@ Where it goes:
 - **app:** `docs/releases/<release-slug>-first-use.md`, linked from the release
   review.
 
-Show the person the summary. Suggested changes are proposals: the person
-decides which to make. A change to scope also changes `spec.md`, with the
+Show the person the summary. Outside the gate, suggested changes are
+proposals: the person decides which to make. A change to scope also changes `spec.md`, with the
 person's agreement.
