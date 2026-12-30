@@ -12,7 +12,9 @@ lean positive. So a misunderstanding is strong evidence of a problem, while
 ## When it runs
 
 - **Feature step 2**, on the approved-to-be screens, before the person reviews
-  them. Mode: **screens**.
+  them. Mode: **screens** when the screens are built in Storybook
+  (`design.prototypes` is `storybook`); **app** on the design branch when
+  they're built in the app itself (`design.prototypes` is `app`).
 - **`/flow:ship`**, on the running release, before the person decides whether to
   ship. Mode: **app**.
 
@@ -37,6 +39,13 @@ Start what the agent will open:
   offer screens mode on the release's screens instead. Never point the agent
   at production: it would create real accounts and data.
 
+**Keep it away from real data.** Only start the agent on an app you started
+yourself, in this session, from `firstUse.start`. If `firstUse.appUrl` already
+answers before you start it, something else is running there (possibly the
+real product with someone's real data): stop and tell the person instead of
+using it. When `firstUse.requireText` is set, open the address yourself first
+and check the page shows that text (for example "Test mode"); if not, stop.
+
 ## Brief the agent
 
 Write the brief yourself and keep it naive. It contains:
@@ -45,6 +54,11 @@ Write the brief yourself and keep it naive. It contains:
   know, why they'd open this product. Their situation, not the product's
   features.
 - **Where to start:** the app address, or the ordered list of screen addresses.
+- **What the persona already knows,** from `firstUse.brief` when it's set: facts
+  a real user would have in hand, such as where their files are. Replace
+  `{repo}` with the project's folder.
+- **The required marker,** from `firstUse.requireText` when it's set: the
+  agent stops at once if the first screen doesn't show it.
 - **Goals:** two to four outcomes the persona wants, in the persona's words.
   "Keep a note of the coffee I just made and whether I liked it", not
   "Log a shot from the Brew screen".

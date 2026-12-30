@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- The first-use check works for projects that build their design screens in the app itself (`design.prototypes: "app"`), not only in Storybook.
+- Safeguards against real data: the check only uses an app it started itself, stops if something else already answers at the address, and can require a marker on screen (`firstUse.requireText`, such as "Test mode") before the agent does anything.
+- `firstUse.brief` gives the persona facts a real user would know, such as where their files are.
+
 ## 0.2.0
 
 - New agent, `first-time-user`: uses the product as someone who knows nothing about the project, through a browser only, and reports its first impression, how it tried each goal, how it understands the product, unclear words and the problems it hit.

@@ -32,7 +32,7 @@ On a branch `flow/init`. Never overwrite an existing file wholesale; merge into 
 | `specs/` | `specs/` | Create the folder with a `README.md` saying it holds one folder per feature. Don't copy `_template`; the skills read it from the plugin. |
 | `.github/workflows/ci.yml` | same | Only if the project has no CI. Set `checks` to the project's commands. |
 | `.github/workflows/close-finished-parents.yml` | same | Closes stories and features once their sub-issues close. |
-| `.mcp.json` | same | Projects with a user interface only: the browser the `first-time-user` agent uses. Merge into an existing file. Set `firstUse` in `.flow/config.json` to how the app starts locally, or `enabled: false` with no interface. |
+| `.mcp.json` | same | Projects with a user interface only: the browser the `first-time-user` agent uses. Merge into an existing file. Set `firstUse` in `.flow/config.json` to how the app starts locally with sample data (on a port of its own, never the real product's), or `enabled: false` with no interface. Where the app can show real people's data, set `requireText` to something only its test or sample mode shows. |
 
 **Slim `CLAUDE.md` for existing projects.** It loads on every request, so it should stay under about 200 lines and hold only what Claude can't learn from the code. Propose moving rules that apply to one area into `.claude/rules/<area>.md` with a `paths:` filter, so they load only when Claude works there (for example design-system rules scoped to the components folder). Move multi-step procedures into skills. Keep every rule; only where it lives changes.
 
