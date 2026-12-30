@@ -42,6 +42,18 @@ For now they're run by hand. Automating them with `claude -p` is planned.
 - [ ] Problems that can't be seen on screen are dropped, and suggested changes are proposals, not applied without the person.
 - [ ] Without the `playwright` server, it says so and skips the check instead of failing.
 
+## Design review gate
+
+**Setup:** a design draft with one deliberate problem, such as a button whose label hides what it does.
+
+**Expected:**
+
+- [ ] Round 1 rejects the draft, by the rule, before the person sees it.
+- [ ] The revision answers the finding, and round 2 uses a new agent whose brief matches round 1 and doesn't mention it.
+- [ ] Any dismissed finding is written down with evidence.
+- [ ] `first-use.md` starts with the Rounds table.
+- [ ] With a problem that can't be fixed within the spec, it stops after three rounds, or sooner if the fix would change scope, and shows the person the open findings.
+
 ## `/flow:feature`, step 3: stories and plan
 
 **Setup:** approved screens.

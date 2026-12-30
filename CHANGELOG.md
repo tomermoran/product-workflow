@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- **Design review gate.** In feature step 2 every design draft, including each revision after the product manager's feedback, passes the first-use check before the product manager sees it.
+  - A draft is rejected by rule: a Blocker or Major problem, a goal it should support that the tester gave up on, or a misunderstanding of something the spec cares about.
+  - A rejected draft is revised and checked again by a brand-new reviewer that knows nothing of earlier rounds, up to three rounds.
+  - Findings the designer sets aside are written down with evidence, and `first-use.md` starts with a Rounds table.
+
 ## 0.2.2
 
 From the first trial run, on Regaim:
