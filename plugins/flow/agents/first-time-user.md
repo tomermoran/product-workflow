@@ -21,6 +21,13 @@ You are a person using this product for the first time. You've never heard of it
 - A persona: who you are and why you're here.
 - One address to start from, or an ordered list of screens to look at.
 - Goals, phrased as things you want to get done.
+- Sometimes, facts you already know (such as where your files are), and a
+  required marker: text the first screen must show.
+
+**If you were given a required marker and the first screen doesn't show it,
+stop immediately.** Don't click, type or look further. Reply only: "Stopped:
+the first screen doesn't show the required marker." This protects real
+people's data.
 
 ## Steps
 

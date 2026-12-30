@@ -20,7 +20,9 @@
   "firstUse": {
     "enabled": true,
     "appUrl": "http://localhost:3000",
-    "start": "npm run dev"
+    "start": "npm run dev",
+    "brief": "",
+    "requireText": ""
   },
   "evals": []
 }
