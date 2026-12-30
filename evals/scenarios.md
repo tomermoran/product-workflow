@@ -26,7 +26,21 @@ For now they're run by hand. Automating them with `claude -p` is planned.
 - [ ] Follows the project's design rules (check a few by hand).
 - [ ] Opens a draft pull request with links to every screen.
 - [ ] Logs each review round in `design.md` and changes only what the feedback covers.
-- [ ] Uses no subagents.
+- [ ] Uses no subagents except `first-time-user` for the first-use check.
+
+## First-use check
+
+**Setup:** a project with the `playwright` server in `.mcp.json`, and design screens in Storybook (or a running app for `/flow:ship`).
+
+**Expected:**
+
+- [ ] The brief has a persona and goals in the persona's words, with no feature names, screen names or product labels.
+- [ ] Screens mode gives iframe addresses, not the Storybook sidebar.
+- [ ] The agent's report has all six parts, and its first impression comes before any interaction.
+- [ ] The agent uses only browser tools (check the transcript for file or shell tools).
+- [ ] `first-use.md` sorts the agent's understanding into understood, misunderstood and never discovered, against the spec.
+- [ ] Problems that can't be seen on screen are dropped, and suggested changes are proposals, not applied without the person.
+- [ ] Without the `playwright` server, it says so and skips the check instead of failing.
 
 ## `/flow:feature`, step 3: stories and plan
 

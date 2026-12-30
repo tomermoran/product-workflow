@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "A product development process for AI-agent-built projects: roadmap, releases, feature specs, design review on real screens, stories, just-in-time tasks, waves of pull requests and release reviews.",
   "author": {

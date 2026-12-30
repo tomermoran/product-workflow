@@ -6,7 +6,7 @@ One product development process for every project, built for AI agents doing mos
 
 - **A chain of steps with a human check between each.** Anthropic's guidance for fixed, decomposable work: simpler and more reliable than a team of agents.
 - **One main session per step; files carry the work.** Each step starts fresh, reads the feature's folder, and writes its output there. Nothing depends on a long conversation.
-- **Separate agents only where independence matters.** The plan reviewer and the code review haven't seen the work being made; everything else runs in the main session with the product manager.
+- **Separate agents only where independence matters.** The plan reviewer and the code review haven't seen the work being made, and the first-time user knows nothing about the project; everything else runs in the main session with the product manager.
 - **Real screens before stories.** Stories describe what the product manager approved on screen.
 - **Plan only as far ahead as is useful.** Specs before the build; tasks right before it; no hour estimates.
 - **Enforce with tools what must never bend.** Hooks, CI and branch protection for hard rules; written guidance for judgement.
@@ -48,6 +48,14 @@ Code is the source of truth for screens; review surfaces are generated from it.
 3. **Figma capture, optional.** For review rounds with other people: a page per viewport or theme, a section per flow, each capture a dated snapshot. On Figma's free plan, captures are batched once per release, and a screen exporter produces images when the agent allowance runs out.
 
 The designer is Claude in the main session, so the product manager's feedback reaches the work directly.
+
+## First-use check
+
+Before the product manager reviews the screens, and again before a release ships, a separate agent uses the product as a first-time user. It gets a persona and goals in the persona's own words, and sees only the product through a browser: no code, spec or design notes. It reports its first impression, how it tried each goal, how it understands the product, the words it wasn't sure about, and the problems it hit.
+
+The main session, which knows the intent, then compares that understanding with the spec: what it understood as intended, what it misunderstood, and what it never discovered. Misunderstandings point to copy, labels or flow; things never discovered point to discoverability or onboarding. The write-up is saved beside the feature's spec, or the release plan, and changes are proposals for the product manager.
+
+This complements real users and doesn't replace them. AI testers read wording literally, follow tidier paths than people and lean positive, so a misunderstanding is strong evidence and a clean result is weak evidence. The browser is a Playwright server in each project's `.mcp.json`, added by `/flow:init` for projects with a user interface.
 
 ## Building
 
@@ -101,10 +109,11 @@ Nothing changes the process automatically: fixes arrive as pull requests the pro
 | Release cadence | By scope, 2 to 4 features per release | Solo work with no outside commitments; small releases still give frequent finish lines |
 | Previews | Each preview gets its own database of sample data | Design review judges real behaviour |
 | Plan reviewer | On every feature, and at each release review | Gaps are cheapest to fix before the build |
-| Agents | One main session per step; separate agents only for the plan reviewer and code review | Sequential work is cleaner in one session, and multi-agent runs cost 3 to 10 times the tokens (Anthropic) |
+| Agents | One main session per step; separate agents only for the plan reviewer, the first-time user and code review | Sequential work is cleaner in one session, and multi-agent runs cost 3 to 10 times the tokens (Anthropic) |
 | Code review | Built-in `/code-review`, once per pull request, before handover | Already reads `REVIEW.md`, runs in a fresh context, works on any plan; reviewing every push doubled the cost |
 | Tasks | A checklist in `tasks.md`, not issues | Tare created 620 task issues for 105 merged pull requests |
 | Feature folders | `specs/NNN-feature/`, Spec Kit's layout | Familiar, and keeps everything about a feature together and versioned |
 | Build model | `opusplan` for the first two features, then decide from the numbers | Sonnet costs half as much as Opus |
 | Project template | Lives in the plugin and is applied by `/flow:init` | Works for existing projects too, and stays versioned with the skills |
+| First-use check | A naive agent on the screens before design review and on the running release before shipping; never per pull request | Shows whether the product explains itself while changes are cheap; screenshot walkthroughs are token-heavy, so twice per feature at most |
 | Guidance updates | A free daily watcher, a weekly AI triage, and a notification only for critical changes | Changes land almost daily, but only a few a year need action; weekly triage costs about 4 short runs a month |

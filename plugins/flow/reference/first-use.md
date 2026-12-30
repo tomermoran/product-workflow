@@ -1,0 +1,90 @@
+# First-use check
+
+A check of whether the product explains itself. The `first-time-user` agent uses
+the product with no knowledge of the project and reports how it understood it.
+You then compare its understanding with what was intended.
+
+It complements real users and doesn't replace them. AI testers decode standard
+app patterns well, read wording literally, follow tidier paths than people and
+lean positive. So a misunderstanding is strong evidence of a problem, while
+"it understood everything" is weak evidence that there isn't one.
+
+## When it runs
+
+- **Feature step 2**, on the approved-to-be screens, before the person reviews
+  them. Mode: **screens**.
+- **`/flow:ship`**, on the running release, before the person decides whether to
+  ship. Mode: **app**.
+
+Skip it when `firstUse.enabled` in `.flow/config.json` is false, or the project
+has no user interface.
+
+## Before you start
+
+The agent's only tools are the browser in the project's `.mcp.json` (a server
+named `playwright`). If that server isn't connected (`/mcp`), the agent can't
+start: tell the person, point them to `/flow:init`, and skip the check.
+
+Start what the agent will open:
+- **screens:** Storybook (`design.prototypes` is `storybook`). Give the agent
+  each screen's iframe address, such as
+  `http://localhost:6006/iframe.html?id=screens-<feature>--<story>&viewMode=story`,
+  never the Storybook sidebar: story names would tell it what things are.
+- **app:** the address in `firstUse.appUrl`. When `firstUse.start` is set, run
+  that command in the background first and wait until the address answers.
+  When `appUrl` is empty, or the app can't run here (for example it needs
+  secrets this session doesn't have), skip app mode, tell the person why, and
+  offer screens mode on the release's screens instead. Never point the agent
+  at production: it would create real accounts and data.
+
+## Brief the agent
+
+Write the brief yourself and keep it naive. It contains:
+
+- **Persona:** one paragraph from the spec's personas: who they are, what they
+  know, why they'd open this product. Their situation, not the product's
+  features.
+- **Where to start:** the app address, or the ordered list of screen addresses.
+- **Goals:** two to four outcomes the persona wants, in the persona's words.
+  "Keep a note of the coffee I just made and whether I liked it", not
+  "Log a shot from the Brew screen".
+
+Never include feature names, screen names, labels that appear in the product,
+the spec, or what the product is for. If a goal can't be written without them,
+that's a finding in itself: note it for the comparison.
+
+Run the agent in the foreground and wait for its report.
+
+## Compare with intent
+
+You know the intent, so this part is yours. Read the spec (for a release, the
+release plan and its features' specs) and sort what the agent understood:
+
+| Group | Meaning | Usually leads to |
+| --- | --- | --- |
+| **Understood as intended** | Its account matches the spec | Nothing |
+| **Misunderstood** | It formed a wrong idea of what something is or does | Clearer copy, labels or flow |
+| **Never discovered** | Something the spec cares about that it didn't notice | Discoverability, onboarding or an empty state |
+
+Then check its problems. Look at the screens yourself and drop any you can't
+see evidence for: AI testers sometimes report problems that aren't there. Keep
+the rest with their severity.
+
+## Write it up
+
+Save `first-use.md` with three parts:
+
+1. **Summary:** goals completed, the misunderstood and never-discovered items,
+   and the blocker and major problems, each with a suggested change.
+2. **Compared with intent:** the table above, filled in, one row per point.
+3. **The agent's report,** unedited.
+
+Where it goes:
+- **screens:** `specs/NNN-<feature-slug>/first-use.md`, committed on the design
+  branch, with a link in `design.md`.
+- **app:** `docs/releases/<release-slug>-first-use.md`, linked from the release
+  review.
+
+Show the person the summary. Suggested changes are proposals: the person
+decides which to make. A change to scope also changes `spec.md`, with the
+person's agreement.
