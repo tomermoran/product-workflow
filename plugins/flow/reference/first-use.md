@@ -69,6 +69,12 @@ that's a finding in itself: note it for the comparison.
 
 Run the agent in the foreground and wait for its report.
 
+Before comparing, note two things the agent can't know:
+- **Limits of this environment:** features that can't work where the check
+  ran (for example ones that need a particular operating system, hardware or
+  secret keys). List them at the top of the write-up.
+- **Steps not built yet,** when the check runs before a release is finished.
+
 ## Compare with intent
 
 You know the intent, so this part is yours. Read the spec (for a release, the
@@ -81,8 +87,11 @@ release plan and its features' specs) and sort what the agent understood:
 | **Never discovered** | Something the spec cares about that it didn't notice | Discoverability, onboarding or an empty state |
 
 Then check its problems. Look at the screens yourself and drop any you can't
-see evidence for: AI testers sometimes report problems that aren't there. Keep
-the rest with their severity.
+see evidence for: AI testers sometimes report problems that aren't there. Also
+drop, in a separate list, problems caused only by the environment's limits,
+and mark goals that need a missing feature or an unbuilt step as **not
+tested**, not as failures. Keep the rest with their severity, adjusting it
+where the product already answers the problem elsewhere, and say why.
 
 ## Write it up
 

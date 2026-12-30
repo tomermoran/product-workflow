@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+From the first trial run, on Regaim:
+
+- The first-time user moves at the persona's pace and, on long repetitive tasks, does a representative part and says so, instead of rushing to the end (which created a false problem).
+- The write-up lists what can't work where the check ran and the steps not built yet. It drops problems caused only by those, and marks the goals they block as not tested rather than failed.
+
 ## 0.2.1
 
 - The first-use check works for projects that build their design screens in the app itself (`design.prototypes: "app"`), not only in Storybook.
